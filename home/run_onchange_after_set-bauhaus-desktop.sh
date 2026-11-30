@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 gsettings set org.gnome.desktop.interface accent-color blue
-gsettings set org.gnome.desktop.interface font-name 'Atkinson Hyperlegible Next 11'
+gsettings set org.gnome.desktop.interface font-name 'Noto Sans 11'
 gsettings set org.gnome.desktop.interface document-font-name 'Atkinson Hyperlegible Next 12'
 gsettings set org.gnome.desktop.interface monospace-font-name 'Atkinson Hyperlegible Mono Medium 12'
 gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Atkinson Hyperlegible Next Semi-Bold 11'
