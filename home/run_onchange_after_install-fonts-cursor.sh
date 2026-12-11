@@ -3,6 +3,8 @@
 #   - Atkinson Hyperlegible Next (interface/documents) and Mono (terminal),
 #     variable TTFs, OFL, from google/fonts
 #   - Bibata-Modern-Classic cursor (black), GPL-3.0, from its GitHub release
+#   - Tela icon theme, blue variants, GPL-3.0, built by its own install.sh
+#     from a pinned GitHub commit
 # Pinned and checksummed; skips anything already installed. Needs curl, tar.
 # Re-runs when this file changes (run_onchange).
 
@@ -10,6 +12,7 @@ set -euo pipefail
 
 FONTS_REV=06bfe0d62a98375cb09c942fa18e68bd32cff057   # google/fonts
 BIBATA_TAG=v2.0.7
+TELA_REV=a1fffc5bfab716bd022dd228ee96fe3965cdb33d   # vinceliuice/Tela-icon-theme
 
 FONT_DIR="$HOME/.local/share/fonts"
 ICON_DIR="$HOME/.local/share/icons"
@@ -53,4 +56,16 @@ if [ ! -d "$ICON_DIR/Bibata-Modern-Classic" ]; then
         "$tarball" 7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8
     tar -xJf "$tarball" -C "$ICON_DIR" Bibata-Modern-Classic
     rm -f "$tarball"
+fi
+
+if [ ! -f "$ICON_DIR/Tela-blue-dark/index.theme" ]; then
+    mkdir -p "$ICON_DIR"
+    tarball=$(mktemp)
+    src=$(mktemp -d)
+    fetch "https://github.com/vinceliuice/Tela-icon-theme/archive/$TELA_REV.tar.gz" \
+        "$tarball" ee29a82dcc17fa89aedb2a90fbf124f55b6870232657c06dc6d06fc2c9ffd178
+    tar -xzf "$tarball" -C "$src" --strip-components=1
+    # Creates Tela-blue, Tela-blue-light and Tela-blue-dark.
+    bash "$src/install.sh" -d "$ICON_DIR" blue >/dev/null
+    rm -rf "$tarball" "$src"
 fi

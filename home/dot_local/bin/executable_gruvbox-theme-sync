@@ -3,8 +3,11 @@
 # (org.gnome.desktop.interface color-scheme). Runs as the systemd user
 # service gruvbox-theme-sync; `gruvbox-theme-sync --once` applies and exits.
 #
-#   prefer-dark          -> Bauhaus-Dark  + Papirus-Dark icons
-#   default/prefer-light -> Bauhaus-Light + Papirus-Light icons
+#   prefer-dark          -> Bauhaus-Dark
+#   default/prefer-light -> Bauhaus-Light
+#
+# Icons are Tela-blue-dark / Tela-blue-light when installed (see the
+# fonts/cursor install script), otherwise Papirus-Dark / Papirus-Light.
 #
 # Only machine-generated files are written (gruvbox-current.*, ignored by
 # chezmoi), so tracked dotfiles never drift. Kitty needs nothing here: it
@@ -30,7 +33,9 @@ apply() {
   local theme="Bauhaus-$Mode"
 
   gsettings set org.gnome.desktop.interface gtk-theme "$theme"
-  gsettings set org.gnome.desktop.interface icon-theme "Papirus-$Mode"
+  local icons="Papirus-$Mode"
+  [[ -f $HOME/.local/share/icons/Tela-blue-$mode/index.theme ]] && icons="Tela-blue-$mode"
+  gsettings set org.gnome.desktop.interface icon-theme "$icons"
   dconf write /org/gnome/shell/extensions/user-theme/name "'$theme'"
 
   # AppIndicator tray icons are app-supplied images (often white, made for a
